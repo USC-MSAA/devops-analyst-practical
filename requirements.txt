@@ -1,0 +1,12 @@
+numpy
+matplotlib
+seaborn
+pandas
+polars
+scikit-learn
+scipy
+jupyterhub
+jupyterlab
+notebook
+ipython
+ipywidgets

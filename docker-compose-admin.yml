@@ -1,0 +1,23 @@
+name: devops_practical
+services:
+  jupyter:
+    image: uscolit/devops_practical:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BUILD_NUMBER: ${BUILD_NUMBER}
+    container_name: devops_practical_jupyter
+    ports:
+      - "7777:7777"
+    environment:
+      JUPYTER_ENABLE_LAB: "no"
+      JUPYTER_TOKEN: "usc"
+      COURSE_PREFIX: uscolit
+      COURSE_NUMBER: 505
+      TASK_NAME: Assignment
+      TASK_NUMBER: practical
+    volumes:
+      - type: bind
+        source: ./app
+        target: /app/

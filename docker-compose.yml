@@ -1,0 +1,19 @@
+# Build version: main_20250729_Rev1
+name: devops_practical
+services:
+  jupyter:
+    image: uscolit/devops_practical:latest
+    container_name: devops_practical_jupyter
+    ports:
+      - "7777:7777"
+    environment:
+      JUPYTER_ENABLE_LAB: "no"
+      JUPYTER_TOKEN: "usc"
+      COURSE_PREFIX: aan
+      COURSE_NUMBER: 505
+      TASK_NAME: Assignment
+      TASK_NUMBER: w1a
+    volumes:
+      - type: bind
+        source: ./app
+        target: /app/

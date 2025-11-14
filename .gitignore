@@ -1,0 +1,5 @@
+.DS_Store
+.env
+.version
+zip_output/
+.ipynb_checkpoints/

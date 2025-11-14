@@ -1,0 +1,45 @@
+parameters:
+  - name: skip_docker
+    type: boolean
+    default: false
+    displayName: 'Skip Docker Build & Push'
+
+  - name: skip_zip
+    type: boolean
+    default: false
+    displayName: 'Skip Zip File Creation & Upload'
+
+  - name: dockerBuildMethod
+    type: string
+    default: 'cloud'
+    displayName: Docker Build Method ("cloud" | "container") #  Options: 'cloud', 'container', or anything else will default to container builds
+
+trigger:
+  branches:
+    include:
+      - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+name: $(SourceBranchName)_$(Date:yyyyMMdd)_Rev$(Rev:r)
+
+resources:
+  repositories:
+    - repository: templates                     # This is your alias (used as @templates)
+      type: git
+      name: msaa-lab_devops_orchestration/msaa-lab_devops_orchestration  
+      ref: refs/heads/main    
+
+extends:
+  template: source-files/azure-pipelines-template.yml@templates
+  parameters:
+    skip_docker: ${{ parameters.skip_docker }}
+    skip_zip: ${{ parameters.skip_zip }}
+    # dockerNamespace: uscolit
+    dockerBuildMethod: ${{ parameters.dockerBuildMethod }}
+    imageName: $(Build.Repository.Name)
+    buildContext: $(Build.SourcesDirectory)
+    BUILD_NUMBER: $(Build.BuildNumber)
+    # studentDriveFolderId: "" # Override if needed, otherwise default in the template takes over for the standard location
+    # facultyDriveFolderId: "" # Override if needed, otherwise default in the template takes over for the standard location
